@@ -1,0 +1,765 @@
+/* ==========================================
+   GENERAL STYLES
+   ========================================== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Inter', Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 12pt;
+  line-height: 1.8;
+  background: linear-gradient(to bottom, #dff1ff, #cfe9f7);
+  color: #333;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  width: 100%;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  background: #5ca9e0;
+  color: white;
+  padding: 10px;
+  z-index: 10000;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  left: 0;
+}
+
+/* ==========================================
+   HEADER STYLES
+   ========================================== */
+header {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  padding: 60px 20px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+.profile-section {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  max-width: 900px;
+  margin: auto;
+  flex-wrap: wrap;
+}
+
+.profile-image {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 4px solid rgba(92, 169, 224, 0.5);
+  box-shadow: 0 0 20px rgba(0, 0, 0, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.profile-image:hover {
+  transform: scale(1.05);
+}
+
+.profile-image.large {
+  width: 200px;
+  height: 200px;
+  border: 5px solid #5ca9e0;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+}
+
+header h1 {
+  font-family: Georgia, serif;
+  font-size: 2.5rem;
+  font-weight: bold;
+  margin-bottom: 5px;
+  letter-spacing: 1px;
+}
+
+header p {
+  font-size: 1.1rem;
+  color: #5ca9e0;
+  font-style: italic;
+}
+
+.profile-info {
+  text-align: center;
+  color: white;
+}
+
+/* ==========================================
+   NAVIGATION STYLES
+   ========================================== */
+nav {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+nav ul {
+  list-style: none;
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  padding: 0;
+  margin: 0;
+}
+
+nav li {
+  margin: 0;
+}
+
+nav a {
+  display: block;
+  color: white;
+  text-decoration: none;
+  padding: 15px 25px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.3s ease;
+  border-bottom: 3px solid transparent;
+}
+
+nav a:hover,
+nav a:focus,
+nav a.active {
+  background-color: rgba(92, 169, 224, 0.2);
+  border-bottom-color: #5ca9e0;
+  color: #5ca9e0;
+  outline: 2px solid #5ca9e0;
+  outline-offset: -2px;
+}
+
+/* ==========================================
+   MAIN CONTENT STYLES
+   ========================================== */
+main {
+  flex: 1;
+  padding: 60px 0;
+}
+
+.content {
+  flex: 1;
+  min-width: 0;
+}
+
+.content.centered {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+/* ==========================================
+   SIDEBAR STYLES
+   ========================================== */
+.sidebar {
+  flex: 0 0 280px;
+  position: sticky;
+  top: 80px;
+  height: fit-content;
+  background: white;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #2c5364;
+}
+
+.sidebar h2 {
+  font-family: Georgia, serif;
+  font-size: 1.3rem;
+  color: #203a43;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid #2c5364;
+}
+
+.sidebar ul {
+  list-style: none;
+}
+
+.sidebar li {
+  margin-bottom: 12px;
+}
+
+.sidebar a {
+  color: #203a43;
+  text-decoration: none;
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.sidebar a:hover,
+.sidebar a:focus {
+  background-color: #e3f2fd;
+  color: #00BFF3;
+  transform: translateX(5px);
+  outline: 2px solid #00BFF3;
+  outline-offset: 2px;
+}
+
+.sidebar .icon {
+  font-size: 1.2rem;
+  min-width: 25px;
+  text-align: center;
+}
+
+main.with-sidebar {
+  display: flex;
+  gap: 30px;
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 40px 20px;
+  width: 100%;
+}
+
+/* ==========================================
+   SECTION STYLES
+   ========================================== */
+section {
+  background: white;
+  padding: 40px;
+  margin-bottom: 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #2c5364;
+  scroll-margin-top: 80px;
+}
+
+.section-intro {
+  text-align: center;
+  margin-bottom: 50px;
+}
+
+section h2,
+.section-intro h2,
+h2 {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: #203a43;
+  margin-bottom: 30px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid #2c5364;
+  font-weight: bold;
+}
+
+.section-intro h2 {
+  font-size: 2.2rem;
+  border-bottom: none;
+  position: relative;
+  display: inline-block;
+  padding-bottom: 10px;
+}
+
+.section-intro h2::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 60px;
+  height: 3px;
+  background: #2c5364;
+}
+
+section h3 {
+  font-family: Georgia, serif;
+  font-size: 1.5rem;
+  color: #203a43;
+  margin-top: 30px;
+  margin-bottom: 15px;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+section h3 .icon {
+  font-size: 1.3rem;
+}
+
+section p {
+  text-indent: 0.5in;
+  text-align: justify;
+  margin-bottom: 20px;
+  line-height: 2;
+  color: #444;
+}
+
+section h2 + p,
+section h3 + p {
+  text-indent: 0.5in;
+}
+
+section ul,
+section ol {
+  margin: 20px 0 20px 50px;
+  line-height: 2;
+}
+
+section li {
+  margin-bottom: 12px;
+  color: #444;
+}
+
+/* ==========================================
+   BIOGRAPHY SPECIFIC STYLES
+   ========================================== */
+.bio-profile-image {
+  float: right;
+  width: 250px;
+  height: 250px;
+  border-radius: 15px;
+  object-fit: cover;
+  margin: 0 0 20px 30px;
+  border: 4px solid #2c5364;
+  box-shadow: 0 6px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* ==========================================
+   GALLERY STYLES
+   ========================================== */
+.photo-grid,
+.gallery,
+.music-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 30px;
+}
+
+.music-grid {
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+}
+
+.photo-item,
+.photo,
+.music-item {
+  background: white;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  border-left: 5px solid #2c5364;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  height: 100%;
+}
+
+.photo-link {
+  text-decoration: none;
+  display: block;
+  color: inherit;
+}
+
+.music-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.photo-item:hover,
+.photo:hover,
+.music-item:hover {
+  transform: translateY(-10px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+}
+
+.photo-item img,
+.photo img,
+.music-item img {
+  width: 100%;
+  height: 300px;
+  object-fit: cover;
+  display: block;
+  transition: filter 0.4s ease;
+}
+
+.photo img {
+  height: 220px;
+}
+
+.music-item img {
+  height: 200px;
+}
+
+.photo-item:hover img,
+.photo:hover img {
+  filter: brightness(1.05);
+}
+
+.photo p {
+  padding: 20px;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: #203a43;
+  text-align: center;
+  font-family: Georgia, serif;
+}
+
+.music-info {
+  padding: 15px;
+  text-align: center;
+  flex-grow: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.music-info h4 {
+  font-family: Georgia, serif;
+  font-size: 1.2rem;
+  color: #203a43;
+  margin-bottom: 5px;
+}
+
+.music-info p {
+  font-size: 0.95rem;
+  color: #666;
+  margin-bottom: 10px;
+  text-indent: 0;
+  text-align: center;
+}
+
+.music-info .genre {
+  font-style: italic;
+  color: #5ca9e0;
+  font-size: 0.85rem;
+}
+
+.music-genre-section {
+  margin-bottom: 50px;
+}
+
+.music-genre-section h3 {
+  font-family: Georgia, serif;
+  font-size: 2rem;
+  color: #2c5364;
+  margin-bottom: 30px;
+  text-align: center;
+  position: relative;
+  padding-bottom: 10px;
+  display: block;
+}
+
+.music-genre-section h3::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 3px;
+  background: #5ca9e0;
+}
+
+.tags {
+  font-size: 0.85rem;
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  color: #5ca9e0;
+  font-weight: 600;
+  margin-top: 10px;
+}
+
+/* ==========================================
+   CALLOUT BOX STYLES
+   ========================================== */
+.callout {
+  background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+  border-left: 5px solid #2196F3;
+  padding: 20px;
+  margin: 25px 0;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.callout p {
+  text-indent: 0;
+  margin-bottom: 0;
+  color: #1565C0;
+  font-weight: 500;
+}
+
+.section-divider {
+  height: 3px;
+  background: linear-gradient(to right, transparent, #2c5364, transparent);
+  margin: 50px 0;
+  border: none;
+}
+
+/* ==========================================
+   BACK TO TOP BUTTON
+   ========================================== */
+.back-to-top {
+  position: fixed;
+  bottom: 30px;
+  right: 30px;
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-decoration: none;
+  font-size: 1.5rem;
+  font-weight: bold;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+  z-index: 100;
+}
+
+.back-to-top:hover,
+.back-to-top:focus {
+  transform: translateY(-5px) scale(1.1);
+  background: #5ca9e0;
+  box-shadow: 0 6px 20px rgba(92, 169, 224, 0.4);
+  outline: 3px solid #5ca9e0;
+  outline-offset: 3px;
+}
+
+/* ==========================================
+   FOOTER STYLES
+   ========================================== */
+footer {
+  background: linear-gradient(to right, #0f2027, #203a43, #2c5364);
+  color: white;
+  text-align: center;
+  padding: 40px 20px;
+  margin-top: auto;
+}
+
+footer p {
+  margin: 8px 0;
+  font-size: 0.95rem;
+  opacity: 0.9;
+}
+
+footer a {
+  color: #5ca9e0;
+  text-decoration: none;
+  font-weight: bold;
+  transition: color 0.3s ease;
+}
+
+footer a:hover,
+footer a:focus {
+  color: white;
+  text-decoration: underline;
+  outline: 2px solid #5ca9e0;
+  outline-offset: 2px;
+}
+
+footer .author {
+  font-size: 1.1rem;
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+/* ==========================================
+   UTILITY CLASSES
+   ========================================== */
+.icon-circle {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  background: #2c5364;
+  border-radius: 50%;
+  margin-right: 8px;
+}
+
+article {
+  margin-bottom: 30px;
+}
+
+a:focus,
+button:focus {
+  outline: 3px solid #5ca9e0;
+  outline-offset: 2px;
+}
+
+/* ==========================================
+   MEDIA QUERIES
+   ========================================== */
+@media (max-width: 968px) {
+  main.with-sidebar {
+    flex-direction: column;
+  }
+
+  .sidebar {
+    position: static;
+    flex: 1;
+    order: -1;
+    margin-bottom: 30px;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav a {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  nav a:hover,
+  nav a:focus {
+    border-bottom: 3px solid #5ca9e0;
+  }
+
+  section {
+    padding: 30px 20px;
+  }
+
+  section h2 {
+    font-size: 1.6rem;
+  }
+
+  section h3 {
+    font-size: 1.3rem;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  .profile-section {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .profile-section {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  header h1 {
+    font-size: 2rem;
+  }
+
+  nav ul {
+    flex-direction: column;
+  }
+
+  nav a {
+    text-align: center;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+}
+
+@media (max-width: 600px) {
+  body {
+    font-size: 11pt;
+  }
+
+  section p {
+    text-indent: 0.25in;
+  }
+
+  .back-to-top {
+    bottom: 20px;
+    right: 20px;
+    width: 45px;
+    height: 45px;
+    font-size: 1.3rem;
+  }
+
+  header {
+    padding: 30px 15px;
+  }
+
+  header h1 {
+    font-size: 1.5rem;
+  }
+
+  header p {
+    font-size: 0.9rem;
+  }
+
+  nav a {
+    padding: 12px 15px;
+    font-size: 0.9rem;
+  }
+
+  section {
+    padding: 25px 15px;
+  }
+
+  .sidebar {
+    padding: 20px 15px;
+  }
+
+  .profile-image {
+    width: 150px;
+    height: 150px;
+  }
+
+  .profile-image.large {
+    width: 150px;
+    height: 150px;
+  }
+
+  .bio-profile-image {
+    float: none;
+    display: block;
+    margin: 20px auto;
+    width: 200px;
+    height: 200px;
+  }
+}
+
+/* ==========================================
+   PRINT STYLES
+   ========================================== */
+@media print {
+  body {
+    background: white;
+    color: black;
+  }
+
+  header,
+  nav,
+  .sidebar,
+  .back-to-top,
+  footer {
+    display: none;
+  }
+
+  section {
+    box-shadow: none;
+    border: 1px solid #ddd;
+    page-break-inside: avoid;
+  }
+
+  a {
+    text-decoration: underline;
+    color: black;
+  }
+
+  a[href^="http"]:after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+  }
+}
